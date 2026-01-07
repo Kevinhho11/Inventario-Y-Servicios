@@ -1,0 +1,347 @@
+<div class="doria-form-container mx-4 my-2 p-2">
+  <ul id="progressbar" class="d-flex">
+    <li class="active"><strong>Datos de compra</strong></li>
+    <li><strong>Datos importados</strong></li>
+    <li><strong>Datos finales</strong></li>
+  </ul>
+
+  <div class="progress mb-4">
+    <div class="progress-bar"></div>
+  </div>
+
+  <form id="solicitudForm">
+    <fieldset>
+      <div class="row">
+        <div hidden>
+          <label for="correo" class="form-label">Correo</label>
+          <input type="email" id="correo" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="jefatura" class="form-label">Jefatura</label>
+          </div>
+          <select id="jefatura" class="form-select">
+
+          </select>
+        </div>
+        <div hidden>
+          <label for="nombre" class="form-label">Nombre</label>
+          <input type="text" id="nombre" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="zona" class="form-label">Zona</label>
+          </div>
+          <select id="zona" class="form-select">
+
+          </select>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="tipoRepuesto" class="form-label">Seleccione el tipo de repuesto</label>
+          </div>
+          <select id="tipoRepuesto" class="form-select">
+
+          </select>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="contacto" class="form-label">¿El repuesto tiene contacto directo con alimento?</label>
+          </div>
+          <select id="contacto" class="form-select">
+
+          </select>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="codigoSAP" class="form-label">Código SAP del material</label>
+          </div>
+          <input type="number" id="codigoSAP" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="nombreMaterial" class="form-label">Nombre del material</label>
+          </div>
+          <input type="text" id="nombreMaterial" name="nombreMaterial" class="form-control" readonly>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="cantidad" class="form-label">Cantidades a solicitar</label>
+          </div>
+          <input type="number" id="cantidad" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="motivoRepuesto" class="form-label">¿Para qué se requiere este repuesto?</label>
+          </div>
+          <input id="motivoRepuesto" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="equipoUso" class="form-label">Equipo en el que se usará</label>
+          </div>
+          <input type="text" id="equipoUso" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="especificaciones" class="form-label">Especificaciones técnicas</label>
+            <br>
+            <small class="form-text text-muted">Ej: Marca, voltaje, RPM, etc.</small>
+          </div>
+          <input id="especificaciones" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="primeraVez" class="form-label">¿Es la primera vez que adquiere este material?</label>
+          </div>
+          <select id="primeraVez" class="form-select">
+
+          </select>
+        </div>
+        <div class="col-12 col-md-4 mb-3">
+          <div class="pregunta">
+            <label for="proveedor" class="form-label">Proveedor</label>
+          </div>
+          <input
+        type="text"
+        id="proveedor"
+        class="form-control"
+        list="listaProveedores"  placeholder="Seleccione o escriba un proveedor..."
+        onchange="toggleOtroInput(this.value)" />
+          <datalist id="listaProveedores"></datalist>
+        </div>
+
+        <div class="col-12 col-md-4 mb-3" id="otroProveedorDiv" style="display: none;">
+          <div class="pregunta">
+            <label for="otroProveedor" class="form-label">Otro proveedor</label>
+          </div>
+          <input type="text" id="otroProveedor" class="form-control" oninput="updateSelectValue()">
+        </div>
+        <div class="d-flex justify-content-end">
+          <button type="button" class="next btn btn-primary">Siguiente</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <div class="row align-items-end">
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="producto" class="form-label">¿Qué es este producto?</label>
+            <br>
+            <small class="form-text text-muted">Ej: reactor, motor fuera de borda, etc.</small>
+          </div>
+          <input type="text" id="producto" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="funcionUso" class="form-label">Función realiza y cómo la hace, Uso y destino</label>
+            <br>
+            <small class="form-text text-muted">Ejemplo: Industrial (industria de papel, alimenticia, etc.), médico, doméstico, equipos de oficina, agricultura, etc.</small>
+          </div>
+          <input type="text" id="funcionUso" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="composicion" class="form-label">Indicar de qué material está hecho, la Composición</label>
+            <br>
+            <small class="form-text text-muted">Ejemplo: Caucho 50% Acero 50% (si tiene)</small>
+          </div>
+          <input type="text" id="composicion" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="modelo" class="form-label">Modelo</label>
+            <br>
+            <small class="form-text text-muted">Si no se cuenta con la información, escriba: Sin Información</small>
+          </div>
+          <input type="text" id="modelo" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="serial" class="form-label">Número de Serial</label>
+            <br>
+            <small class="form-text text-muted">Si no se cuenta con la información, escriba: Sin Información</small>
+          </div>
+          <input type="text" id="serial" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="presentacion" class="form-label">Presentación</label>
+            <br>
+            <small class="form-text text-muted">Ej: Bolsa por 10, caja corrugado, individual; si no hay información, escriba: Sin Información</small>
+          </div>
+          <input type="text" id="presentacion" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="dimensiones" class="form-label">Dimensiones</label>
+            <br>
+            <small class="form-text text-muted">Si no se cuenta con la información, escriba: Sin Información</small>
+          </div>
+          <input type="text" id="dimensiones" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="caracteristicas" class="form-label">Características</label>
+            <br>
+            <small class="form-text text-muted">Si no se cuenta con la información, escriba: Sin Información</small>
+          </div>
+          <input type="text" id="caracteristicas" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="capacidad" class="form-label">Capacidad</label>
+            <br>
+            <small class="form-text text-muted">Si no se cuenta con la información, escriba: Sin Información</small>
+          </div>
+          <input type="text" id="capacidad" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="potencia" class="form-label">Potencia</label>
+            <br>
+            <small class="form-text text-muted">Si no se cuenta con la información, escriba: Sin Información</small>
+          </div>
+          <input type="text" id="potencia" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="tension" class="form-label">Tensión</label>
+            <br>
+            <small class="form-text text-muted">Si no se cuenta con la información, escriba: Sin Información</small>
+          </div>
+          <input type="text" id="tension" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="funcionMaquina" class="form-label">Función de la Máquina</label>
+          </div>
+          <input type="text" id="funcionMaquina" class="form-control">
+        </div>
+        <div class="d-flex justify-content-between">
+          <button type="button" class="previous btn btn-secondary">Anterior</button>
+          <button type="button" class="next btn btn-primary">Siguiente</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="observaciones" class="form-label">Observaciones Adicionales</label>
+            <br>
+            <small class="form-text text-muted">
+              Si tiene ficha técnica y/o imágenes del material, anéxelos (opcional)
+            </small>
+          </div>
+          <input type="file" id="observaciones" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="imputacion" class="form-label">Imputación de la compra</label>
+          </div>
+          <select id="imputacion" class="form-select">
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3" id="ordenMttoContainer">
+          <div class="pregunta">
+            <label for="ordenMtto" class="form-label">Orden de mtto, aviso de tarjeta, por favor registre el número</label>
+          </div>
+          <input type="number" id="ordenMtto" class="form-control">
+        </div>
+
+   <div class="col-12 col-md-6 col-lg-4 mb-3" id="capexContainer" style="display: none;">
+          <div class="pregunta">
+            <label for="capexProyecto" class="form-label">Proyecto CAPEX</label>
+          </div>
+          <select id="capexProyecto" class="form-select">
+          </select>
+        </div>
+      
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3" id="stopMinimoContainer" style="display: none">
+          <div class="pregunta">
+            <label for="stopMinimo" class="form-label">Stop Mínimo</label>
+          </div>
+          <input type="number" id="stopMinimo" class="form-control">
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3" id="stopMaximoContainer" style="display: none">
+          <div class="pregunta">
+            <label for="stopMaximo" class="form-label">Stop Máximo</label>
+          </div>
+          <input type="number" id="stopMaximo" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="consumoComponente" class="form-label">Consumo componente</label>
+          </div>
+          <select id="consumoComponente" class="form-select">
+          </select>
+        </div>
+        <!-- Consumo Público (solo para SERVICIO PUBLICO) -->
+<div class="mb-3" id="consumoPublicoContainer" style="display: none;">
+  <label for="consumoPublico" class="form-label">Consumo Público *</label>
+  <select class="form-select" id="consumoPublico" name="consumoPublico" required disabled>
+    <option value="">Seleccione el tipo de consumo público</option>
+    <!-- Las opciones se llenarán automáticamente -->
+  </select>
+</div>
+
+<!-- Consumo Componente (para todas las demás imputaciones) -->
+<div class="mb-3" id="consumoComponenteContainer" style="display: none;">
+  <label for="consumoComponente" class="form-label">Consumo Componente *</label>
+  <select class="form-select" id="consumoComponente" name="consumoComponente" required disabled>
+    <option value="">Seleccione el tipo de consumo</option>
+    <!-- Las opciones se llenarán automáticamente -->
+  </select>
+</div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="fechaConsumo" class="form-label">Fecha estimada de consumo</label>
+          </div>
+          <input type="date" id="fechaConsumo" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="equiposUso" class="form-label">Número de equipos que usan este repuesto</label>
+          </div>
+          <input type="number" id="equiposUso" class="form-control">
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="frecuenciaCambio" class="form-label">¿El repuesto tiene frecuencia de cambio?</label>
+          </div>
+          <select id="frecuenciaCambio" class="form-select">
+      </select>
+        </div>
+        <div hidden>
+          <label for="confirmacionVerificacion" class="form-label">Verificación de inventario/consignación</label>
+          <input type="text" id="confirmacionVerificacion" class="form-control">
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="tipoPrioridad" class="form-label">Prioridad</label>
+          </div>
+          <select id="tipoPrioridad" class="form-select">
+      </select>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="pregunta">
+            <label for="cotizacion" class="form-label">Adjuntar cotización (opcional)</label>
+          </div>
+          <input type="file" id="cotizacion" class="form-control">
+        </div>
+        <div class="btn-container d-flex justify-content-between">
+          <button type="button" class="previous btn btn-secondary">Anterior</button>
+          <button type="submit" class="btn-enviar btn btn-success">Enviar</button>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+</div>

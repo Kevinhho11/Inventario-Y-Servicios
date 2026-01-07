@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <?!= include('css'); ?>
+</head>
+
+<body>
+  <div id="spinnerOverlay"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 9999; display: block;">
+    <img src="https://cdn.pixabay.com/animation/2024/10/06/08/52/08-52-18-706_512.gif" alt="Cargando..." class="spinner" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+  </div>
+  <?!= include('login_servicios'); ?>
+  <div id="serviciosAppContainer" style="display:none;">
+    <div id="menuContainer">
+      <div id="doriaHeader">
+        <div class="doria-header">
+          <div class="header-left">
+            <img src="https://alimentosdoria.com/wp-content/uploads/2023/01/logo-doria.png" alt="Logo" class="img-fluid logo">
+            <span id="welcomeUser" class="ms-3"></span>
+          </div>
+          <div class="header-right">
+            <?!= include('navbar'); ?>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" id="pills-tabContent">
+        <div class="tab-pane fade show active" id="consulta-repuesto" role="tabpanel"
+          aria-labelledby="consulta-repuesto-tab" tabindex="0">
+          <?!= include('servicios_seguimiento'); ?>
+        </div>
+        <div class="tab-pane fade" id="formulario" role="tabpanel" aria-labelledby="formulario-tab" tabindex="0">
+          <?!= include('servicios_form'); ?>
+        </div>
+      </div>
+    </div>
+    <input class="d-none" type="text" id="inp_cedula_user_repu" value="<?!= cedula_user ?>">
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- SCRIPTS DE LA APP SOLO DESPUÉS DE LOGIN -->
+  <div id="scriptsAppServicios" style="display:none;">
+    <?!= include('js'); ?>
+    <?!= include('js_base'); ?>
+    <?!= include('js_document'); ?>
+    <?!= include('js_formulario'); ?>
+    <?!= include('js_seguimiento'); ?>
+  </div>
+  <script>
+    // Mostrar scripts de la app solo tras login exitoso
+    function habilitarAppServicios() {
+      document.getElementById('scriptsAppServicios').style.display = '';
+    }
+    // Hook para el login
+    window.habilitarAppServicios = habilitarAppServicios;
+  </script>
+
+
+
+
+
+
+
+
+  <template id="row-status-finalizado">
+  <tr class="tr-status-fin">
+    <td class="text-small p-consecutivo"></td>
+    <td class="text-small p-fecha"></td>
+    <td class="text-small p-nombre"></td>
+    <td class="text-small p-codigo"></td>
+    <td class="text-small p-detalles"></td>
+    <td class="text-small p-jefatura jefatura-column"></td>
+    <td class="text-small p-motivo motivo-column"></td>
+    <td class="text-small p-cantidad"></td>
+    <td class="text-small p-estado"></td>
+    <td class="text-small p-status-compra"></td>
+    <td class="text-small p-tipo-repuesto"></td>
+    <td class="text-small p-acciones"></td>
+    <td class="text-small p-cotizaciones"></td>
+  </tr>
+</template>
+
+<template id="card-pendiente-apb">
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card custom-card border-0 rounded-4 mt-2">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-1">
+            <div class="d-flex justify-content-center">
+              <div class="text-start fw-semibold fs-6 p-2">
+                <span class="consecutivo_apb fw-normal consecutivo-estilo"></span>
+              </div>
+            </div>
+          </div>
+          <div class="col-11">
+            <div class="d-flex justify-content-center">
+              <div class="text-start fw-semibold fs-6 p-2">Fecha: <span class="fecha_apb fw-normal"></span></div>
+            </div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-12">
+            <div class="d-flex justify-content-center">
+              <div class="fw-semibold fs-6 p-2">Descripción: <span class="nombreMaterial_apb fw-normal"></span></div>
+            </div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-6">
+            <div class="text-start fw-semibold fs-6 p-2">Proveedor: <span class="codigo_apb fw-normal"></span></div>
+          </div>
+          <div class="col-6">
+            <div class="text-center fw-semibold fs-6 p-2">Valor: <span class="cantidades_apb fw-normal"></span></div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-12">
+            <div class="text-start fw-semibold fs-6 p-2">Solicitante: <span class="usuario_apb fw-normal"></span></div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-12 jefatura-info">
+            <div class="text-start fw-semibold fs-6 p-2">Jefatura: <span class="jefatura_apb fw-normal"></span></div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-12">
+            <div class="input-group mb-3">
+              <span class="fw-semibold fs-6 me-2">Estado:</span>
+              <select class="form-select form-select-sm estado-select" aria-label="Selecciona estado">
+                <option value="">Seleccionar estado</option>
+                <option value="Autorizado">Autorizado</option>
+                <option value="Pospuesto">Pospuesto</option>
+                <option value="Rechazado">Rechazado</option>
+                <option value="Sin autorización">Sin autorización</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="botones d-flex justify-content-center admin-only">
+          <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn btn-secondary rounded-4 btn-cotizaciones">
+              <i class="bi bi-file-earmark-pdf"></i> Cotizaciones
+            </button>
+            <button type="button" class="btn btn-primary rounded-4 btn-editar">
+              <i class="bi bi-pencil"></i> Editar
+            </button>
+            <button type="button" class="btn btn-info rounded-4 btn-detalles">
+              <i class="bi bi-eye"></i> Detalles
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+</html>

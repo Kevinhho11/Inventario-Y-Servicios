@@ -1,0 +1,98 @@
+<template id="modal-editar-template">
+  <div class="container-fluid">
+    <div class="form-section">
+      <div class="row justify-content-center mb-3">
+        <div class="col-md-4">
+          <label for="modal-edit-campo1" class="form-label small">Proveedor</label>
+          <input list="listaProveedores" id="modal-edit-campo1" class="form-control form-control-sm border rounded">
+          <datalist id="listaProveedores"></datalist>
+        </div>
+        <div class="col-md-4">
+          <label for="modal-edit-campo2" class="form-label small">Acreedor</label>
+          <input id="modal-edit-campo2" class="form-control form-control-sm border rounded" placeholder="Acreedor" readonly>
+        </div>
+        <div class="col-md-4">
+          <label for="modal-edit-campo3" class="form-label small">Valor cotización</label>
+          <input id="modal-edit-campo3" type="number" class="form-control form-control-sm border rounded" placeholder="Valor cotización">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="row justify-content-center mb-3">
+        <div class="col-md-4">
+          <label for="modal-edit-campo4" class="form-label small">Indicativo peso cotización</label>
+          <select id="modal-edit-campo4" class="form-select form-select-sm border rounded"></select>
+        </div>
+        <div class="col-md-4">
+          <label for="modal-edit-campo5" class="form-label small">Orden de compra</label>
+          <input id="modal-edit-campo5" type="number" class="form-control form-control-sm border rounded" placeholder="Orden de compra">
+        </div>
+        <div class="col-md-4">
+          <label for="modal-edit-campo6" class="form-label small">Grupo Compras</label>
+          <select id="modal-edit-campo6" class="form-select form-select-sm border rounded"></select>
+        </div>
+      </div>
+
+      <div class="row justify-content-center mb-3">
+        <div class="col-md-4">
+          <label for="modal-edit-campo7" class="form-label small">Fecha de entrega</label>
+          <input id="modal-edit-campo7" type="date" class="form-control form-control-sm border rounded">
+        </div>
+        <div class="col-md-4">
+          <label for="modal-edit-campo8" class="form-label small">Fecha de ingreso almacén</label>
+          <input id="modal-edit-campo8" type="date" class="form-control form-control-sm border rounded">
+        </div>
+        <div class="col-md-4">
+          <label for="modal-edit-campo9" class="form-label small">Status Compra</label>
+          <select id="modal-edit-campo9" class="form-select form-select-sm border rounded"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="row justify-content-center mb-3">
+
+        <div class="col-md-4">
+          <label for="modal-edit-campo12" class="form-label small">Coment seguimiento</label>
+          <input id="modal-edit-campo12" class="form-control form-control-sm border rounded" placeholder="Comentarios">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="row justify-content-center mb-3">
+        <div class="col-md-4">
+          <label for="modal-edit-campo13" class="form-label small mb-1">Tipo de envío</label>
+          <select id="modal-edit-campo13" class="form-select form-select-sm border rounded"></select>
+        </div>
+        <div class="col-md-4 d-flex flex-column align-items-center">
+          <label for="modal-edit-campo14" class="form-label small mb-2">Información PA</label>
+          <div class="form-check form-switch">
+            <input id="modal-edit-campo14" type="checkbox" class="form-check-input" role="switch">
+            <label class="form-check-label" for="modal-edit-campo14"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+
+<template id="modal-cotizacion-template">
+  <div class="modal fade" id="modalCotizacion" tabindex="-1" aria-labelledby="modalCotizacionLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalCotizacionLabel">Gestión de Cotizaciones</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body" id="modal-cotizacion-body">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary rounded-4" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

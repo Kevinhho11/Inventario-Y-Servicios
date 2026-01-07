@@ -1,0 +1,165 @@
+<!-- Login para Servicios (puedes incluir este HTML donde lo necesites) -->
+<!-- Modal de login obligatorio para Servicios, centrado y moderno -->
+<div id="modalLoginServicios" class="modal-login-servicios-overlay">
+  <div class="modal-login-servicios-card">
+    <div class="modal-login-servicios-header">
+      <img src="https://alimentosdoria.com/wp-content/uploads/2023/01/logo-doria.png" alt="Logo" style="height: 44px; margin-bottom: 8px;">
+      <h4 class="fw-bold mb-1">Bienvenido a Servicios</h4>
+      <div class="small text-muted mb-2">Debes iniciar sesión para usar Servicios</div>
+    </div>
+    <form id="loginServiciosForm" onsubmit="iniciarSesionServicios(); return false;" autocomplete="off">
+      <div class="mb-3">
+        <label for="inpt_serv_cedula" class="form-label fw-semibold">Documento</label>
+        <input type="text" id="inpt_serv_cedula" class="form-control form-control-lg login-input-focus" required placeholder="Tu documento aquí" autofocus>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg w-100 login-btn-anim">Ingresar</button>
+      <div id="loginServiciosError" class="text-danger mt-2 text-center fw-semibold" style="display:none;"></div>
+    </form>
+    <div class="modal-login-servicios-footer">
+      <small class="text-muted">Acceso exclusivo para usuarios autorizados de Servicios</small>
+    </div>
+  </div>
+</div>
+<script>
+function iniciarSesionServicios() {
+  var cedula = document.getElementById('inpt_serv_cedula').value.trim();
+  var errorDiv = document.getElementById('loginServiciosError');
+  errorDiv.style.display = 'none';
+  if (!cedula) {
+    errorDiv.textContent = 'Por favor ingresa tu documento.';
+    errorDiv.style.display = 'block';
+    animarInputError();
+    return;
+  }
+  if (typeof data_user === 'undefined' || !Array.isArray(data_user) || data_user.length === 0) {
+    errorDiv.textContent = 'No se pudo cargar la base de usuarios.';
+    errorDiv.style.display = 'block';
+    return;
+  }
+  var usuarioEncontrado = data_user.find(user => String(user[1]) === cedula);
+  if (!usuarioEncontrado) {
+    errorDiv.textContent = 'Usuario no encontrado. Verifica tu documento.';
+    errorDiv.style.display = 'block';
+    animarInputError();
+    return;
+  }
+  // Guardar info del usuario
+  var usuarioInfoServicios = {
+    correoR: usuarioEncontrado[3] || '',
+    rolR: usuarioEncontrado[5] || '',
+    jefaturaR: usuarioEncontrado[6] || '',
+    nombreR: usuarioEncontrado[2] || ''
+  };
+  sessionStorage.setItem('cedulaUsuarioActual', cedula);
+  sessionStorage.setItem('nombreUsuarioActual', usuarioInfoServicios.nombreR || '');
+  sessionStorage.setItem('usuarioInfo', JSON.stringify(usuarioInfoServicios));
+  if (typeof window !== 'undefined') {
+    window.usuarioInfo = usuarioInfoServicios;
+    window.usuarioLogueado = usuarioInfoServicios;
+    window.nombreAutorizador = usuarioInfoServicios.nombreR;
+  }
+  // Ocultar el modal y mostrar la app de servicios
+  var modal = document.getElementById('modalLoginServicios');
+  if (modal) {
+    modal.style.display = 'none';
+    modal.classList.add('d-none');
+  }
+  if (document.getElementById('serviciosAppContainer')) {
+    document.getElementById('serviciosAppContainer').style.display = 'block';
+  }
+  // Saludo personalizado
+  if (document.getElementById('welcomeUserServicios')) {
+    document.getElementById('welcomeUserServicios').textContent = 'Hola: ' + (usuarioInfoServicios.nombreR || '');
+  }
+
+  // === Lógica de restricción de UI por rol ===
+  setTimeout(function() {
+    if (typeof window.inicializarRestriccionesServicios === 'function') {
+      window.inicializarRestriccionesServicios();
+    } else if (typeof inicializarRestriccionesServicios === 'function') {
+      inicializarRestriccionesServicios();
+    }
+  }, 200);
+}
+function animarInputError() {
+  var input = document.getElementById('inpt_serv_cedula');
+  if (!input) return;
+  input.classList.add('login-input-error-anim');
+  setTimeout(function() {
+    input.classList.remove('login-input-error-anim');
+  }, 500);
+}
+// Agregar esta función al final del script de login, después de iniciarSesionServicios()
+function inicializarRestriccionesServicios() {
+    console.log('🔧 Inicializando restricciones de servicios...');
+    
+    // Aplicar restricciones de rol
+    if (typeof aplicarRestriccionesPorRol === 'function') {
+        aplicarRestriccionesPorRol();
+    }
+    
+    // Cargar datos iniciales
+    console.log('=== INICIALIZANDO SEGUIMIENTO (tras login) ===');
+    if (typeof cargarDatosIniciales === 'function') {
+        cargarDatosIniciales();
+    }
+}
+
+// Hacerla disponible globalmente
+window.inicializarRestriccionesServicios = inicializarRestriccionesServicios;
+</script>
+<style>
+/* Modal login overlay y card centrada */
+.modal-login-servicios-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+.modal-login-servicios-card {
+  background: linear-gradient(135deg, #f8fafc 60%, #e3eaff 100%);
+  border-radius: 1.2rem;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+  padding: 2.2rem 2rem 1.2rem 2rem;
+  min-width: 340px;
+  max-width: 95vw;
+  animation: login-modal-pop 0.5s cubic-bezier(.68,-0.55,.27,1.55);
+}
+.modal-login-servicios-header {
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+.modal-login-servicios-footer {
+  text-align: center;
+  margin-top: 1.2rem;
+}
+.login-input-focus:focus {
+  border-color: #0755BA;
+  box-shadow: 0 0 0 2px #0755ba33;
+  transition: box-shadow 0.2s;
+}
+.login-btn-anim {
+  transition: background 0.2s, transform 0.2s;
+}
+.login-btn-anim:hover {
+  background: #3a8dde;
+  transform: translateY(-2px) scale(1.03);
+}
+.login-input-error-anim {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+@keyframes login-modal-pop {
+  0% { opacity: 0; transform: scale(0.95) translateY(40px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+</style>

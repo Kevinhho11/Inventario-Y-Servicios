@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <?!= include('css_booststrap'); ?>
+  <?!= include('css_fonts'); ?>
+  <?!= include('css_alertas'); ?>
+  <?!= include('css_icons'); ?>
+  <?!= include('css'); ?>
+</head>
+<body>
+  <div id="spinnerOverlay"
+    style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 9999; display: block;">
+    <img src="https://cdn.pixabay.com/animation/2024/10/06/08/52/08-52-18-706_512.gif" alt="Cargando..." class="spinner" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+  </div>
+
+  <div id="loginContainer">
+    <?!= include('login'); ?>
+  </div>
+
+  <div id="menuContainer" class="d-none">
+    <div id="doriaHeader">
+      <div class="doria-header">
+        <div class="header-left">
+          <img src="https://alimentosdoria.com/wp-content/uploads/2023/01/logo-doria.png" alt="Logo" class="img-fluid logo">
+          <span id="welcomeUserMenu" class="ms-3"></span>
+        </div>
+        <div class="header-right">
+          <?!= include('navbar_menu'); ?>
+        </div>
+      </div>
+    </div>
+    <?!= include('menu'); ?>
+  </div>
+
+  <div id="doriaContainer" class="d-none">
+    <div id="doriaHeader">
+      <div class="doria-header">
+        <div class="header-left">
+          <img src="https://alimentosdoria.com/wp-content/uploads/2023/01/logo-doria.png" alt="Logo" class="img-fluid logo">
+          <span id="welcomeUser" class="ms-3"></span>
+        </div>
+        <div class="header-right">
+          <?!= include('navbar'); ?>
+        </div>
+      </div>
+    </div>
+    <?!= include('templates'); ?>
+    <div class="tab-content" id="nav-tabContent">
+      <div class="tab-pane fade" id="formulario" role="tabpanel" aria-labelledby="formulario-tab" tabindex="0">
+        <?!= include('form_repuestos'); ?>
+      </div>
+      <div class="tab-pane fade show active" id="consulta-repuesto" role="tabpanel"
+        aria-labelledby="consulta-repuesto-tab" tabindex="0">
+        <!-- Login de servicios obligatorio -->
+        <div id="loginServiciosContainer" style="display:none;">
+          <?!= include('login_servicios'); ?>
+        </div>
+        <!-- Contenedor de la app de servicios, oculto hasta login -->
+        <div id="serviciosAppContainer" style="display:none;">
+          <span id="welcomeUserServicios"></span>
+          <?!= include('seguimiento'); ?>
+        </div>
+      </div>
+    </script>
+    <script>
+    // Mostrar login de servicios solo si no hay usuario logueado en servicios
+    function mostrarLoginServiciosSiEsNecesario() {
+      var usuarioInfoStr = sessionStorage.getItem('usuarioInfo');
+      var loginDiv = document.getElementById('loginServiciosContainer');
+      var appDiv = document.getElementById('serviciosAppContainer');
+      if (!usuarioInfoStr) {
+        if (loginDiv) loginDiv.style.display = 'block';
+        if (appDiv) appDiv.style.display = 'none';
+      } else {
+        if (loginDiv) loginDiv.style.display = 'none';
+        if (appDiv) appDiv.style.display = 'block';
+        // Mostrar el nombre del usuario
+        try {
+          var usuario = JSON.parse(usuarioInfoStr);
+          if (usuario && usuario.nombreR && document.getElementById('welcomeUserServicios')) {
+            document.getElementById('welcomeUserServicios').textContent = 'BIENVENIDO ' + usuario.nombreR;
+          }
+        } catch(e) {}
+      }
+    }
+
+    // Ejecutar solo cuando se muestra la pestaña de servicios
+    document.addEventListener('DOMContentLoaded', function() {
+      var tabServicios = document.getElementById('consulta-repuesto-tab');
+      if (tabServicios) {
+        tabServicios.addEventListener('shown.bs.tab', function() {
+          mostrarLoginServiciosSiEsNecesario();
+        });
+      }
+      // Si ya está activa al cargar
+      if (document.getElementById('consulta-repuesto').classList.contains('show')) {
+        mostrarLoginServiciosSiEsNecesario();
+      }
+    });
+    </script>
+    </div>
+  </div>
+
+  <?!= include('modales'); ?>
+
+  <!--
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script> 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+  -->
+
+  <?!= include('js_query'); ?>
+  <?!= include('js_booststrap'); ?>
+  <?!= include('js_alerts'); ?>
+  <?!= include('js_poppers'); ?>
+
+  <?!= include('js'); ?>
+  <?!= include('js_document'); ?>
+  <?!= include('js_base'); ?>
+  <?!= include('js_login'); ?>
+  <?!= include('js_registrar_repuestos'); ?>
+  <?!= include('js_consultar_repuestos'); ?>
+</body>
+</html>

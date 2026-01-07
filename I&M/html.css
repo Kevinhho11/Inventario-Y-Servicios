@@ -1,0 +1,445 @@
+
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f7f7f7;
+    color: #2C3E50;
+  }
+
+  .spinner-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 10000;
+  }
+
+  .spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+  }
+
+  .login-form {
+    margin: 21% auto 0;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .login-form .form-outline.mb-4 {
+    text-align: left;
+  }
+
+  .login-form .form-outline.mb-4 input.form-control.form-control-lg {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+
+  .btn-ingresar {
+    background-color: #527FB9;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    padding: 10px 20px;
+    display: inline-block;
+  }
+
+  .btn-ingresar:hover {
+    background-color: #0755BA;
+    color: #fff;
+  }
+
+  .col-login {
+    padding: 2rem;
+  }
+
+  .login-image {
+    object-fit: cover;
+  }
+
+  .doria-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-left img.logo {
+    width: 50px;
+    margin-right: 10px;
+  }
+
+  #welcomeUser {
+    font-size: 1rem;
+  }
+
+  .header-right .nav-pills .nav-link {
+    background: transparent;
+    color: #0755BA;
+    border: 1px solid #0755BA;
+    margin-left: 10px;
+    border-radius: 20px;
+    padding: 5px 15px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .header-right .nav-pills .nav-link.active {
+    background: #0755BA;
+    color: #fff;
+  }
+
+  .header-right .nav-pills .nav-link:hover {
+    background: #054a9b;
+    border-color: #054a9b;
+    color: #fff;
+  }
+
+  .doria-form-container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  #progressbar {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    padding-left: 0;
+  }
+
+  #progressbar li {
+    font-size: 15px;
+    width: 33.33%;
+    text-align: center;
+    position: relative;
+    font-weight: 400;
+    color: lightgrey;
+  }
+
+  #progressbar li.active {
+    color: #0755BA;
+  }
+
+  #progressbar li:before {
+    content: "";
+    display: block;
+    margin: 0 auto 10px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: lightgrey;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  #progressbar li.active:before {
+    background: #0755BA;
+    opacity: 1;
+  }
+
+  #progressbar li:not(.active):not(:last-child) strong {
+    display: none;
+  }
+
+  #progressbar li.active strong,
+  #progressbar li:last-child strong {
+    display: inline;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+  }
+
+  #progressbar li:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: lightgrey;
+    top: 25px;
+    left: -50%;
+    z-index: -1;
+  }
+
+  #progressbar li:first-child:after {
+    content: none;
+  }
+
+  #progressbar li.active:after {
+    background: #0755BA;
+  }
+
+  .progress {
+    height: 20px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background-color: #0755BA;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  #solicitudForm {
+    text-align: center;
+    margin-top: 20px;
+    position: relative;
+  }
+
+  #solicitudForm fieldset {
+    background: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 20px 30px 30px;
+    width: 100%;
+    position: relative;
+  }
+
+  #solicitudForm fieldset:not(:first-of-type) {
+    display: none;
+  }
+
+  .fs-title {
+    font-size: 25px;
+    color: #0755BA;
+    margin-bottom: 15px;
+    text-align: left;
+  }
+
+  .fieldlabels {
+    color: gray;
+    text-align: left;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  #solicitudForm input,
+  #solicitudForm select,
+  #solicitudForm textarea {
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    background: #ECEFF1;
+    font-size: 16px;
+    border-radius: 4px;
+  }
+
+  #solicitudForm input:focus,
+  #solicitudForm select:focus,
+  #solicitudForm textarea:focus {
+    border-color: #0755BA;
+    outline: none;
+  }
+
+  #solicitudForm .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    background: #0755BA;
+    color: #fff;
+    transition: background 0.3s;
+  }
+
+  #solicitudForm .btn:hover {
+    background: #054a9b;
+  }
+
+  .pregunta {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 3.5em;
+    line-height: 1em;
+  }
+
+  .fit-image {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .color-gris-hr {
+    color: #D3D3D3;
+    background-color: #D3D3D3;
+  }
+
+  .consecutivo-estilo {
+    background-color: #bdbdbd;
+    color: white;
+    padding: 0.2em 0.5em;
+    border-radius: 0.3em;
+  }
+
+  .table-responsive {
+    max-height: 400px;
+    overflow-y: auto;
+    width: 100%;
+    margin-top: 0px;
+  }
+
+  table#tablaSolicitudes {
+    width: 100% !important;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  table#tablaSolicitudes thead th {
+    border-top: none !important;
+  }
+
+  table#tablaSolicitudes thead {
+    background-color: #0755BA;
+    color: #ffffff;
+  }
+
+  table#tablaSolicitudes th,
+  table#tablaSolicitudes td {
+    padding: 12px;
+    text-align: left;
+  }
+
+  table#tablaSolicitudes tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+  }
+
+  table#tablaSolicitudes tbody tr:hover {
+    background-color: #f1f1f1;
+  }
+
+  .nav-pills {
+    margin-bottom: 20px;
+  }
+
+  .nav-pills .nav-link {
+    background: transparent;
+    color: #0755BA;
+    border: 1px solid #0755BA;
+    margin-left: 10px;
+    border-radius: 20px;
+    padding: 5px 15px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .nav-pills .nav-link.active {
+    background: #0755BA;
+    color: #fff;
+  }
+
+  .nav-pills .nav-link:hover {
+    background: #054a9b;
+    border-color: #054a9b;
+    color: #fff;
+  }
+
+  #welcomeUser {
+    font-size: 0.9rem;
+  }
+
+  .custom-select {
+    font-size: 18px;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .d-flex.align-items-center.justify-content-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #btnInfoEstados {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+
+  #btnInfoEstados:hover {
+    background-color: #0755BA;
+    border-color: #bbb;
+    color: #fff;
+  }
+
+  .btn-primary {
+    background-color: #0755BA !important;
+    border-color: #0755BA !important;
+    color: white !;
+  }
+
+  #menuContainer .alert.alert-primary {
+    background-color: white;
+    border-color: white;
+    color: black;
+  }
+
+  #menuContainer .alert.alert-primary {
+    background-color: white;
+    border-color: white;
+    color: black;
+  }
+
+  #tablaSolicitudes.jefe-role .jefatura-column {
+    display: none;
+  }
+
+  .motivo-column {
+    display: none;
+  }
+
+  #tablaSolicitudes.jefe-role .motivo-column {
+    display: table-cell;
+  }
+
+ 
+
+/* Solo afecta los botones dentro de la celda de Cotizaciones */
+td button.btn {
+  display: inline-block !important;
+  vertical-align: middle;
+  margin-bottom: 2px;
+  margin-top: 0 !important;
+  margin-right: 0 !important;
+}
+
+

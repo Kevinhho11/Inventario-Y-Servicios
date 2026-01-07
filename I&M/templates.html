@@ -1,0 +1,88 @@
+<template id="row-status-finalizado">
+  <tr class="tr-status-fin">
+    <td class="text-small p-consecutivo"></td>
+    <td class="text-small p-fecha"></td>
+    <td class="text-small p-nombre"></td>
+    <td class="text-small p-codigo"></td>
+    <td class="text-small p-detalles"></td>
+    <td class="text-small p-jefatura jefatura-column"></td>
+    <td class="text-small p-motivo motivo-column"></td>
+    <td class="text-small p-cantidad"></td>
+    <td class="text-small p-estado"></td>
+    <td class="text-small p-status-compra"></td>
+    <td class="text-small p-tipo-repuesto"></td>
+    <td class="text-small p-acciones"></td>
+    <td class="text-small p-cotizaciones"></td>
+  </tr>
+</template>
+
+<template id="card-pendiente-apb">
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card custom-card border-0 rounded-4 mt-2">
+      <div class="card-body">
+        <div class="row">
+          <div class="col-1">
+            <div class="d-flex justify-content-center">
+              <div class="text-start fw-semibold fs-6 p-2">
+                <span class="consecutivo_apb fw-normal consecutivo-estilo"></span></div>
+            </div>
+          </div>
+          
+          <div class="col-11">
+            <div class="d-flex justify-content-center">
+              <div class="text-start fw-semibold fs-6 p-2">Fecha: <span class="fecha_apb fw-normal"></span></div>
+            </div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-12">
+            <div class="d-flex justify-content-center">
+              <div class="fw-semibold fs-6 p-2">Referencia: <span class="nombreMaterial_apb fw-normal"></span></div>
+            </div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-6">
+            <div class="text-start fw-semibold fs-6 p-2">Código: <span class="codigo_apb fw-normal"></span></div>
+          </div>
+
+            <!-- NUEVO: Equipo en el que se va a utilizar -->
+          <div class="col-12">
+            <div class="text-start fw-semibold fs-6 p-2">
+              Equipo: <span class="equipo_apb fw-normal"></span>
+            </div>
+          </div>
+        
+
+          <div class="col-6">
+            <div class="text-center fw-semibold fs-6 p-2">Cantidad: <span class="cantidades_apb fw-normal"></span></div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-12">
+            <div class="text-start fw-semibold fs-6 p-2">Solicitante: <span class="usuario_apb fw-normal"></span></div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-12 jefatura-info">
+            <div class="text-start fw-semibold fs-6 p-2">Jefatura: <span class="jefatura_apb fw-normal"></span></div>
+          </div>
+          <div class="col-12 motivo-info d-none">
+            <div class="text-start fw-semibold fs-6 p-2">Motivo: <span class="motivo_apb fw-normal"></span></div>
+          </div>
+          <hr class="color-gris-hr">
+          <div class="col-12">
+            <div class="input-group mb-3">
+              <span class="status_apb fw-semibold fs-6 me-2">Estado:</span>
+              <select class="form-select form-select-sm" aria-label="Selecciona"></select>
+            </div>
+          </div>
+
+        </div>
+        <div class="botones d-flex justify-content-center">
+          <div class="d-flex justify-content-center gap-2">
+            <button type="button" class="btn btn-secondary rounded-4 btn-cotizaciones">Cotizaciones</button>
+            <button type="button" class="btn btn-primary rounded-4 btn-editar">Editar</button>
+            <button type="button" class="btn btn-secondary rounded-4 btn-detalles">Detalles</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

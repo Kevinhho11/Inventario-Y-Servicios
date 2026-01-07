@@ -1,0 +1,83 @@
+<div class="doria-form-container mx-4 my-2 p-2">
+  <form id="solicitudForm">
+    <div class="row">
+      <div hidden>
+        <label for="correo" class="form-label">Correo</label>
+        <input type="email" id="correo" class="form-control">
+      </div>
+
+      <div hidden>
+        <label for="nombre" class="form-label">Nombre</label>
+        <input type="text" id="nombre" class="form-control">
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="pregunta">
+          <label for="jefatura" class="form-label">Jefatura</label>
+        </div>
+        <select id="jefatura" class="form-select">
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="pregunta">
+          <label for="proveedor" class="form-label">Proveedor</label>
+        </div>
+        <input type="text" id="proveedor" class="form-control" list="listaProveedores">
+        <datalist id="listaProveedores">
+        </datalist>
+      </div>
+
+      <!-- Acreedor solo visible para roles distintos de jefe/técnico -->
+      <div class="col-12 col-md-6 col-lg-4 mb-3" id="acreedorContainer" style="display:none;">
+        <div class="pregunta">
+          <label for="acreedor" class="form-label">Acreedor</label>
+        </div>
+        <input type="text" id="acreedor" class="form-control" readonly>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="pregunta">
+          <label for="indicativoPeso" class="form-label">Indicativo Peso Cotización</label>
+        </div>
+        <select id="indicativoPeso" class="form-select">
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="pregunta">
+          <label for="valorCotizacion" class="form-label">Valor Cotización</label>
+        </div>
+  <input id="valorCotizacion" type="number" class="form-control" required>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="pregunta">
+          <label for="imputacion" class="form-label">Imputación</label>
+        </div>
+  <input type="text" id="imputacion" class="form-control" required>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="pregunta">
+          <label for="descripcion" class="form-label">Descripción</label>
+        </div>
+  <textarea id="descripcion" class="form-control" required></textarea>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3">
+        <div class="pregunta">
+          <label for="pdfCotizacion" class="form-label">PDF Cotización</label>
+        </div>
+  <input type="file" id="pdfCotizacion" class="form-control" required>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4 mb-3 d-flex align-items-end justify-content-end">
+        <button type="submit" class="next btn btn-primary">Enviar</button>
+      </div>
+
+    </div>
+
+    
+  </form>
+</div>
